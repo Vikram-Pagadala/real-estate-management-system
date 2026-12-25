@@ -1,2 +1,55 @@
-# real-estate-management-system
-Open-source real estate operations demo: fictional leads, properties, preferences, site visits, feedback and follow-ups. Static GitHub Pages; no real client data or transactions.
+# EstateTrail — Real Estate Management System
+
+![EstateTrail logo](logo.svg)
+
+A responsive, standalone portfolio demo for organizing fictional real estate clients and properties. No real client identities, contact details, messages, listings, transactions, agency services, financial advice, or actual appointments are involved. The locations, property labels, prices and interactions are illustrative.
+
+## Run locally
+
+Open `index.html` in a browser or run `python3 -m http.server 8000`, then visit http://localhost:8000/. No dependencies, external assets, backend or API keys.
+
+## Ten working workflows
+
+1. **Client registry:** create and edit fictional demo clients, delete clients and related contact/visit/feedback records after confirmation.
+2. **Contact timeline:** record one of several predefined fictional interaction types and a past/current date.
+3. **Requirements:** record desired property type, synthetic location, maximum budget, minimum bedrooms and preferred amenities.
+4. **Property inventory:** add fictional property records, filter by type/status and toggle availability.
+5. **Property matches:** exclude unavailable properties, apply type/location/price/bedroom hard filters, and rank eligible properties by the percentage of requested amenities matched (100% if none requested).
+6. **Site visits:** schedule a fictional date/time and prevent exact-time conflicts for the client or property, then record attended/missed/cancelled statuses. Attendance requires the visit date to have arrived. Closed clients and unavailable properties cannot be scheduled for new visits.
+7. **Feedback:** record liked/disliked property preferences using predefined reasons.
+8. **Pipeline:** view and move demo leads between New, Qualified, Viewing, Evaluating, On hold and Closed. Closed denotes an archived workflow only.
+9. **Follow-ups:** assign or clear dates and filter overdue, due-today or upcoming tasks. Closed clients are excluded.
+10. **Reports:** view stage-filtered aggregates, download a local CSV, and inspect the operation history.
+
+The workspace supports local browser persistence and reset. Client and property labels are system-generated, and all text inputs are restricted to dates/numeric requirements or fixed option lists. It does not collect personal data or contact real people.
+
+```mermaid
+flowchart LR
+  L[Demo client + requirements] --> M[Rule-based match]
+  I[Fictional inventory] --> M
+  M --> V[Simulated site visit]
+  V --> F[Feedback]
+  F --> P[Pipeline]
+  P --> R[Follow-up and report]
+  L --> C[Contact timeline]
+  C --> P
+  R --> S[(Browser storage)]
+```
+
+## GitHub Pages
+
+Settings → Pages → Deploy from a branch → main → / (root). No build step is required. Asset URLs are relative, and `.nojekyll` supports static hosting.
+
+## Verification
+
+Run `node --test test.js` (Node.js 20+), `node --check model.js` and `node --check app.js`. CI runs the tests and syntax checks on Node 20 and 22.
+
+## Limitations
+
+This is not a production real estate CRM or licensed agency, and provides no finance, valuation or legal advice. Data exists only within the current browser; clearing site storage loses it, and concurrent tabs may overwrite state. No authentication, authorization, multi-user synchronization, server database, map/address services, actual property listings, payment, offers or document management. Matching is a deterministic fit score for educational purposes, not a predictive model. Visit conflicts only check identical date/time slots; no duration, travel or agent scheduling assumptions. Existing appointments are retained for manual demo review after property status or client stage changes. Reminders show dates in the dashboard but do not send notifications. CSV includes only synthetic data.
+
+## Community
+
+Share feature ideas, questions and feedback via [GitHub Discussions](https://github.com/Vikram-Pagadala/real-estate-management-system/discussions), and use [Issues](https://github.com/Vikram-Pagadala/real-estate-management-system/issues) for reproducible bugs. Accessibility enhancements, richer matching explanations, CSV improvements, and additional fictional workflows are welcome. Discuss substantial changes first.
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) and [SECURITY.md](SECURITY.md). MIT license: [LICENSE](LICENSE).
