@@ -30,6 +30,7 @@ function resetClientForm(){ $('clientForm').reset();$('editId').value='';$('clie
 function render(){
  controls();
  const stats=E.stats(state,day),metrics=$('stats');metrics.replaceChildren();[['Active demo clients',stats.activeLeads,'Client registry'],['Available properties',stats.available,'Inventory status'],['Scheduled visits',stats.scheduled,'Upcoming and pending'],['Overdue follow-ups',stats.overdue,'Client reminders']].forEach(([label,value,detail])=>{const c=node('article',undefined,'metric');c.append(node('small',label),node('strong',String(value)),node('span',detail));metrics.append(c);});
+ renderOverviewCharts();
  const clientRows=$('clientRows');clientRows.replaceChildren();
  state.leads.forEach(l=>{const r=l.requirements;const req=node('td');req.append(node('strong',r.type+' · '+r.location),node('small','Up to ₹'+r.budget+'L · '+r.bedrooms+'+ bedrooms'),node('small',r.amenities.join(', ')||'No amenity preference'));cells(clientRows,[l.label,req,l.stage,actionCell(action('Edit',()=>{$('editId').value=l.id;$('clientFormTitle').textContent='Edit '+l.label;$('clientType').value=r.type;$('clientLocation').value=r.location;$('clientBudget').value=r.budget;$('clientBedrooms').value=r.bedrooms;setChecked('clientAmenities',r.amenities);$('clientFollowUp').value=l.followUp||'';$('cancelEdit').hidden=false;$('clientForm').scrollIntoView({block:'nearest'});}),action('Delete',()=>{if(confirm('Delete '+l.label+' and its demo contacts, visits and feedback?')){if(update(()=>E.deleteLead(state,l.id,day),'Demo client deleted.')){if($('editId').value===l.id)resetClientForm();}}}))]);});
  empty(clientRows,4,'No demo clients. Add one using the form.');
@@ -46,12 +47,27 @@ function render(){
 function form(id,fn){$(id).addEventListener('submit',e=>{e.preventDefault();fn();});}
 form('clientForm',()=>{const input={...values('client','budget'),followUp:$('clientFollowUp').value},id=$('editId').value;if(update(()=>id?E.editLead(state,id,input,day):E.addLead(state,input,day),id?'Requirements updated.':'Demo client registered.'))resetClientForm();});
 $('cancelEdit').addEventListener('click',resetClientForm);
-form('propertyForm',()=>{if(update(()=>E.addProperty(state,{...values('property','price'),status:$('newPropertyStatus').value},day),'Fictional property added.'))setChecked('propertyAmenities',[]);});
+form('propertyForm',()=>{if(update(()=>E.addProperty(state,{...values('property','price'),status:$('newPropertyStatus').value},day),'Sample property added.'))setChecked('propertyAmenities',[]);});
 form('contactForm',()=>update(()=>E.logContact(state,$('contactLead').value,$('contactKind').value,$('contactDate').value,day),'Interaction recorded.'));
 form('visitForm',()=>update(()=>E.scheduleVisit(state,{leadId:$('visitLead').value,propertyId:$('visitProperty').value,date:$('visitDate').value,time:$('visitTime').value},day),'Demo visit scheduled.'));
 form('feedbackForm',()=>update(()=>E.addFeedback(state,{leadId:$('feedbackLead').value,propertyId:$('feedbackProperty').value,rating:$('rating').value,reason:$('reason').value},day),'Feedback saved.'));
 form('followForm',()=>update(()=>E.followUp(state,$('followLead').value,$('followDate').value,day),'Follow-up saved.'));
 ['contactFilter','propertyFilter','propertyStatusFilter','matchLead','visitFilter','feedbackFilter','reminderFilter','reportFilter'].forEach(id=>$(id).addEventListener('change',render));
 $('export').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([E.csv(E.report(state,$('reportFilter').value))],{type:'text/csv;charset=utf-8'}));const link=node('a');link.href=url;link.download='estatetrail-demo-report.csv';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);});
-$('reset').addEventListener('click',()=>{if(confirm('Reset the entire local fictional workspace?')){state=E.seed(day);E.save(storage,state);resetClientForm();render();info('Demo reset.');}});
+$('reset').addEventListener('click',()=>{if(confirm('Reset the entire local sample workspace?')){state=E.seed(day);E.save(storage,state);resetClientForm();render();info('Demo reset.');}});
 init();render();
+
+function barChart(title,subtitle,rows,max){
+ const card=node('article',undefined,'overview-chart');card.append(node('h3',title),node('p',subtitle,'chart-subtitle'));
+ rows.forEach(([label,value,variant])=>{const item=node('div',undefined,'chart-row');const desc=node('div',undefined,'chart-label');desc.append(node('span',label),node('strong',String(value)));
+ const track=node('div',undefined,'chart-track');track.setAttribute('aria-hidden','true');const bar=node('span',undefined,'chart-fill '+variant);bar.style.width=(max?Math.max(0,Math.min(100,value/max*100)):0)+'%';track.append(bar);item.append(desc,track);card.append(item);});
+ return card;
+}
+function renderOverviewCharts(){
+ const c=$('overviewCharts');c.replaceChildren();
+ c.append(barChart('Lead pipeline','Client counts by current stage',E.STAGES.map((status,i)=>[status,state.leads.filter(l=>l.stage===status).length,['green','gold','green','blue','clay','slate'][i]]),state.leads.length));
+ const available=state.properties.filter(p=>p.status==='Available');
+ c.append(barChart('Available inventory','Current available properties by type',E.TYPES.map((type,i)=>[type,available.filter(p=>p.type===type).length,['green','gold','blue','slate'][i]]),available.length));
+ const reminders=E.reminders(state,day);
+ c.append(barChart('Follow-up queue','Assigned follow-ups for active clients', ['Overdue','Due today','Upcoming'].map((timing,i)=>[timing,reminders.filter(r=>r.timing===timing).length,['clay','gold','green'][i]]),reminders.length));
+}

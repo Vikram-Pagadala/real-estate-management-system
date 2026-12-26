@@ -2,7 +2,15 @@
 
 ![EstateTrail logo](logo.svg)
 
-A responsive, standalone portfolio demo for organizing fictional real estate clients and properties. No real client identities, contact details, messages, listings, transactions, agency services, financial advice, or actual appointments are involved. The locations, property labels, prices and interactions are illustrative.
+A responsive, standalone portfolio demo for organizing real estate client and property sample records. No real client identities, contact details, messages, listings, transactions, agency services, financial advice, or actual appointments are involved. The locations, property labels, prices and interactions are illustrative.
+
+
+
+The welcome dashboard includes pipeline counts, available properties by type and due/overdue/upcoming follow-up counts from current sample records. Use GitHub Discussions to share feature suggestions or contribution ideas.
+
+## Explore the site
+
+The first-visit walkthrough navigates to the actual working sections. Select **Explore guide** in the header anytime to reopen it, or read the [feature guide](GUIDE.md) for a step-by-step tour. The walkthrough does not modify workspace records.
 
 ## Run locally
 
@@ -10,12 +18,12 @@ Open `index.html` in a browser or run `python3 -m http.server 8000`, then visit 
 
 ## Ten working workflows
 
-1. **Client registry:** create and edit fictional demo clients, delete clients and related contact/visit/feedback records after confirmation.
-2. **Contact timeline:** record one of several predefined fictional interaction types and a past/current date.
+1. **Client registry:** create and edit sample clients, delete clients and related contact/visit/feedback records after confirmation.
+2. **Contact timeline:** record one of several predefined sample interaction types and a past/current date.
 3. **Requirements:** record desired property type, synthetic location, maximum budget, minimum bedrooms and preferred amenities.
-4. **Property inventory:** add fictional property records, filter by type/status and toggle availability.
+4. **Property inventory:** add sample property records, filter by type/status and toggle availability.
 5. **Property matches:** exclude unavailable properties, apply type/location/price/bedroom hard filters, and rank eligible properties by the percentage of requested amenities matched (100% if none requested).
-6. **Site visits:** schedule a fictional date/time and prevent exact-time conflicts for the client or property, then record attended/missed/cancelled statuses. Attendance requires the visit date to have arrived. Closed clients and unavailable properties cannot be scheduled for new visits.
+6. **Site visits:** schedule a sample date/time and prevent exact-time conflicts for the client or property, then record attended/missed/cancelled statuses. Attendance requires the visit date to have arrived. Closed clients and unavailable properties cannot be scheduled for new visits.
 7. **Feedback:** record liked/disliked property preferences using predefined reasons.
 8. **Pipeline:** view and move demo leads between New, Qualified, Viewing, Evaluating, On hold and Closed. Closed denotes an archived workflow only.
 9. **Follow-ups:** assign or clear dates and filter overdue, due-today or upcoming tasks. Closed clients are excluded.
@@ -26,7 +34,7 @@ The workspace supports local browser persistence and reset. Client and property 
 ```mermaid
 flowchart LR
   L[Demo client + requirements] --> M[Rule-based match]
-  I[Fictional inventory] --> M
+  I[Sample inventory] --> M
   M --> V[Simulated site visit]
   V --> F[Feedback]
   F --> P[Pipeline]
@@ -42,7 +50,7 @@ Settings → Pages → Deploy from a branch → main → / (root). No build step
 
 ## Verification
 
-Run `node --test test.js` (Node.js 20+), `node --check model.js` and `node --check app.js`. CI runs the tests and syntax checks on Node 20 and 22.
+Run `node --test test.js tour.test.cjs entrypoint.test.cjs` (Node.js 20+), `node --check model.js` and `node --check app.js`. CI runs the tests and syntax checks on Node 20 and 22.
 
 ## Limitations
 
@@ -50,6 +58,6 @@ This is not a production real estate CRM or licensed agency, and provides no fin
 
 ## Community
 
-Share feature ideas, questions and feedback via [GitHub Discussions](https://github.com/Vikram-Pagadala/real-estate-management-system/discussions), and use [Issues](https://github.com/Vikram-Pagadala/real-estate-management-system/issues) for reproducible bugs. Accessibility enhancements, richer matching explanations, CSV improvements, and additional fictional workflows are welcome. Discuss substantial changes first.
+Share feature ideas, questions and feedback via [GitHub Discussions](https://github.com/Vikram-Pagadala/real-estate-management-system/discussions), and use [Issues](https://github.com/Vikram-Pagadala/real-estate-management-system/issues) for reproducible bugs. Accessibility enhancements, richer matching explanations, CSV improvements, and additional sample workflows are welcome. Discuss substantial changes first.
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) and [SECURITY.md](SECURITY.md). MIT license: [LICENSE](LICENSE).
