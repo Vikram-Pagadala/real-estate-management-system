@@ -1,0 +1,2 @@
+/* Apply before stylesheet paint; preference is local to this project. */
+(()=>{const key=location.pathname.split('/').filter(Boolean)[0]+'-apple-theme-v1';let p='system';try{p=localStorage.getItem(key)||p}catch{}if(!['light','dark','system'].includes(p))p='system';document.documentElement.dataset.appearance=p;document.documentElement.dataset.theme=p==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):p;})();

@@ -30,9 +30,9 @@ test('first visit opens walkthrough; next, back, skip and reopen work',()=>{
  const {nodes,storage,ctx}=harness({workspace:'unchanged'});
  const get=id=>nodes.get('site-tour-'+id);
  assert.equal(get('panel').hidden,false);assert.match(get('progress').textContent,/STEP 1 OF/);assert.equal(get('prev').disabled,true);assert.equal(get('open').attrs['aria-expanded'],'true');
- get('next').click();assert.match(get('progress').textContent,/STEP 2 OF/);assert.ok(ctx.location.hash);assert.equal(nodes.get('target').scrolled,true);
+ get('next').click();assert.match(get('progress').textContent,/STEP 2 OF/);assert.ok(ctx.location.hash);assert.equal(nodes.get('target').scrolled,true);assert.ok(nodes.get('target').classList.values.has('apple-guide-target'));get('focus').click();assert.equal(ctx.document.activeElement,nodes.get('target'));
  get('prev').click();assert.match(get('progress').textContent,/STEP 1 OF/);
- get('skip').click();assert.equal(get('panel').hidden,true);assert.equal(get('open').attrs['aria-expanded'],'false');
+ get('skip').click();assert.equal(get('panel').hidden,true);assert.equal(get('open').attrs['aria-expanded'],'false');assert.ok(!nodes.get('target').classList.values.has('apple-guide-target'));
  assert.equal(storage.get('workspace'),'unchanged');assert.equal([...storage].filter(([k,v])=>k.endsWith('-tour-dismissed-v1')&&v==='1').length,1);
  get('open').click();assert.equal(get('panel').hidden,false);get('close').click();assert.equal(get('panel').hidden,true);
 });
