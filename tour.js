@@ -111,5 +111,6 @@ const config = {
   panel.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();close();}});
   window.addEventListener('hashchange',()=>setTimeout(highlight,50));
   let dismissed=false;try{dismissed=localStorage.getItem(key)==='1';}catch{}
-  if(!dismissed)open(false);
+  if(!dismissed&&!document.body.hasAttribute?.('data-workspace-locked'))open(false);
+  window.addEventListener('workspace:entered',()=>{let seen=false;try{seen=localStorage.getItem(key)==='1';}catch{}if(!seen)open(false);});
 })();

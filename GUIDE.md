@@ -40,3 +40,8 @@ Filter by stage, download the generated CSV and expand activity history. Use Res
 ## Data and safety
 
 The workspace runs locally in the browser using sample records. It is an educational portfolio project, not a production system. Reset restores the sample workspace and leaves the separate walkthrough preference intact. Read [README.md](README.md) for domain-specific limitations.
+
+
+## Workspace access and appointments
+
+The home page uses a shared public sample account: `admin@estatetrail.com` / `Admin#3696`. This is a browser-local interface, **not authentication**. No sensitive or personal information should be entered. Open the workspace to see responsive dashboards, workflow shortcuts and the appointment calendar. Choose a service, location, future date and time; duplicate scheduled slots at the same location are rejected. The map illustrates sample zones and selecting a zone fills the appointment location. Complete eligible appointments or cancel pending ones. Records remain in local browser storage; no provider is contacted. Sign out returns to the home page; Reset restores the sample records and calendar. Maps are schematic, not navigable addresses.

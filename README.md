@@ -61,3 +61,8 @@ This is not a production real estate CRM or licensed agency, and provides no fin
 Share feature ideas, questions and feedback via [GitHub Discussions](https://github.com/Vikram-Pagadala/real-estate-management-system/discussions), and use [Issues](https://github.com/Vikram-Pagadala/real-estate-management-system/issues) for reproducible bugs. Accessibility enhancements, richer matching explanations, CSV improvements, and additional sample workflows are welcome. Discuss substantial changes first.
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) and [SECURITY.md](SECURITY.md). MIT license: [LICENSE](LICENSE).
+
+
+## Workspace access and appointments
+
+The home page uses a shared public sample account: `admin@estatetrail.com` / `Admin#3696`. This is a browser-local interface, **not authentication**. No sensitive or personal information should be entered. Open the workspace to see responsive dashboards, workflow shortcuts and the appointment calendar. Choose a service, location, future date and time; duplicate scheduled slots at the same location are rejected. The map illustrates sample zones and selecting a zone fills the appointment location. Complete eligible appointments or cancel pending ones. Records remain in local browser storage; no provider is contacted. Sign out returns to the home page; Reset restores the sample records and calendar. Maps are schematic, not navigable addresses.
