@@ -70,3 +70,14 @@ The home page uses a shared public sample account: `admin@estatetrail.com` / `Ad
 ## Communication drafts / WhatsApp
 
 Choose **WhatsApp drafts** near the top of the local workspace. The page suggests a generic message purpose based on the current workflow. Select a template, review, then choose **Open WhatsApp** to open the unedited template in WhatsApp and select a recipient yourself. Edit and copy a draft locally; edited drafts never enter the WhatsApp URL. No recipient is preset. Messages are not sent automatically, no API or webhook is used, and no record is accessed by the draft feature. Never enter personal, medical, employee, student, financial, account, or other sensitive information. The chosen fixed template is handed to WhatsApp only on your explicit click.
+
+## Staff & payroll
+
+Open the sample workspace and choose **Staff & payroll** near the top of the workspace.
+
+1. **Employees:** add or edit sample staff labels, roles, and hourly rates (integer paise).
+2. **Leave:** request inclusive dates, then approve or decline. Resolve conflicting shifts before approval.
+3. **Shifts:** select an employee, date and same-day start/end; overlapping shifts and approved leave are rejected.
+4. **Payroll:** choose a date range and calculate illustrative gross pay from scheduled minutes and the current sample hourly rate, rounded per employee. This is not attendance verification, statutory payroll, a payslip, a shared HR database, or an actual payment.
+
+The workforce area is browser-local and separate from other record models, including existing staff or payroll records. Use fictional labels and amounts; do not enter real employee information. Reset only workforce sample records from the staff workspace. For a dedicated payroll workflow, explore [PayLedger](https://vikram-pagadala.github.io/payroll-management-system/). Send feature ideas through this project's GitHub Discussions.
