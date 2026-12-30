@@ -7,7 +7,7 @@ function all(label='All') {return {value:'all',label};}
 const labels=xs=>xs.map(x=>({value:x.id,label:x.label}));
 const lookup=(xs,id)=>xs.find(x=>x.id===id)?.label||id;
 function info(text,error=false){const n=$('message');n.textContent=text;n.hidden=false;n.className='message '+(error?'error':'');clearTimeout(info.timer);info.timer=setTimeout(()=>n.hidden=true,6000);}
-function update(fn,msg){try{state=fn();const saved=E.save(storage,state);info(msg+(saved?'':' (Storage unavailable; this session only.)'));render();return true;}catch(e){info(e.message,true);return false;}}
+function update(fn,msg){try{state=fn();const saved=E.save(storage,state);info(msg+(saved?'':' (Storage unavailable; this session only.)'));render();globalThis.PortfolioMotion?.feedback($('message'),saved?'success':'info');return true;}catch(e){info(e.message,true);return false;}}
 function controls(){const leads=labels(state.leads), active=labels(state.leads.filter(l=>l.stage!=='Closed')), properties=labels(state.properties), available=labels(state.properties.filter(p=>p.status==='Available'));
  ['contactLead','matchLead','feedbackLead','followLead'].forEach(id=>opts($(id),leads));opts($('contactFilter'),[all('All clients'),...leads]);opts($('visitLead'),active);opts($('visitProperty'),available);opts($('feedbackProperty'),properties);
  ['contactForm','followForm'].forEach(id=>$(id).querySelector('button[type=submit]').disabled=!leads.length);$('visitForm').querySelector('button[type=submit]').disabled=!active.length||!available.length;$('feedbackForm').querySelector('button[type=submit]').disabled=!leads.length||!properties.length;

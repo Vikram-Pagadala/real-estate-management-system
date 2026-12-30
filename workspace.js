@@ -3,7 +3,7 @@
   'use strict';
   const dateText=(d)=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
   function validDate(value){ const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(value); if(!m)return false;const d=new Date(+m[1],+m[2]-1,+m[3]);return dateText(d)===value; }
-  function loginMatches(email,password,brand){return String(email).trim().toLowerCase()==='admin@'+brand+'.com'&&password==='Admin#3696';}
+  function loginMatches(email,password,brand){return String(email).trim().toLowerCase()==='admin@'+brand+'.com'&&password==='Admin#9999';}
   function addAppointment(rows,entry,config,today){
     if(!config.services.includes(entry.service)||!config.locations.includes(entry.location)||!validDate(entry.date)||entry.date<today||!/^([01]\d|2[0-3]):[0-5]\d$/.test(entry.time))throw Error('Please choose a service, location and valid future appointment time.');
     if(rows.some(r=>r.status==='Scheduled'&&r.location===entry.location&&r.date===entry.date&&r.time===entry.time))throw Error('That location already has an appointment at the selected time.');
@@ -37,7 +37,7 @@
     if(open){if(focus){root.scrollTo(0,0);$('main').setAttribute('tabindex','-1');$('main').focus({preventScroll:true});}root.dispatchEvent(new Event('workspace:entered'));}
     else{if(focus){root.scrollTo(0,0);$('workspace-email').focus();}}
   }
-  $('workspace-fill').addEventListener('click',()=>{$('workspace-email').value='admin@'+cfg.slug+'.com';$('workspace-password').value='Admin#3696';$('workspace-enter').focus();});
+  $('workspace-fill').addEventListener('click',()=>{$('workspace-email').value='admin@'+cfg.slug+'.com';$('workspace-password').value='Admin#9999';$('workspace-enter').focus();});
   $('workspace-login').addEventListener('submit',e=>{
     e.preventDefault();const err=$('workspace-login-error');
     if(!loginMatches($('workspace-email').value,$('workspace-password').value,cfg.slug)){err.textContent='Use the shared account shown below.';err.hidden=false;return;}

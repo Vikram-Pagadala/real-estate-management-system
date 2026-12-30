@@ -3,7 +3,7 @@ const src=fs.readFileSync(path.join(__dirname,'workspace.js'),'utf8'),page=fs.re
 const cfg=JSON.parse(page.match(/<script id="workspace-config" type="application\/json">([^<]+)<\/script>/)[1]);
 const apiCtx={module:{exports:{}}};vm.runInNewContext(src,apiCtx);const api=apiCtx.module.exports;
 test('public sample access accepts exact password and case-insensitive email',()=>{
- assert.equal(api.loginMatches('Admin@'+cfg.slug+'.com','Admin#3696',cfg.slug),true);assert.equal(api.loginMatches('Admin@'+cfg.slug+'.com','wrong',cfg.slug),false);assert.equal(api.loginMatches('other@example.com','Admin#3696',cfg.slug),false);
+ assert.equal(api.loginMatches('Admin@'+cfg.slug+'.com','Admin#9999',cfg.slug),true);assert.equal(api.loginMatches('admin@'+cfg.slug+'.com','Admin#3696',cfg.slug),false);assert.equal(api.loginMatches('Admin@'+cfg.slug+'.com','wrong',cfg.slug),false);assert.equal(api.loginMatches('other@example.com','Admin#9999',cfg.slug),false);
  assert.match(page,/<body data-workspace-locked>/);assert.match(page,/Public access, not secure authentication/);assert.match(page,/No|no external appointment request/);assert.doesNotMatch(page,/<iframe\b/);
 });
 test('appointment slots are validated; duplicate requests rejected; cancellation frees slot',()=>{
