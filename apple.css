@@ -39,3 +39,7 @@ html body.workspace-locked :is(.apple-bottom,.apple-tabs,.apple-tabbar,.apple-ba
 .site-tour:not([hidden]),#welcome-guide[open]{position:fixed!important;inset:auto 18px 18px auto!important;margin:0!important;max-width:min(440px,calc(100vw - 36px))!important;max-height:38vh!important;overflow:auto!important;width:440px!important;background:var(--app-surface)!important;color:var(--app-text)!important;border:1px solid var(--app-line)!important;border-radius:16px!important;box-shadow:0 12px 40px #0004!important;z-index:90!important;padding:16px!important;pointer-events:auto!important}
 .site-tour :is(h2,p,span),#welcome-guide :is(h2,p,span){color:var(--app-text)!important}.site-tour-actions,.guide-actions{display:flex!important;flex-wrap:wrap!important;gap:6px!important}.site-tour-actions button,.guide-actions button{min-height:44px!important}
 @media(max-width:767px){.site-tour:not([hidden]),#welcome-guide[open]{inset:auto 8px 68px 8px!important;max-width:calc(100vw - 16px)!important;width:auto!important;max-height:31dvh!important;padding:12px!important}}
+
+/* Keep legacy toolbar controls readable when dark mode overrides their text. */
+html[data-theme=dark] :is(.topbar,.top,.bar) :is(#site-tour-open,#open-guide,#workspace-exit,#reset){background:var(--app-surface)!important;color:var(--app-text)!important;border-color:var(--app-line)!important}
+html[data-theme=dark] :is(.topbar,.top,.bar) :is(#site-tour-open,#open-guide,#workspace-exit,#reset):hover{background:var(--app-soft)!important}
