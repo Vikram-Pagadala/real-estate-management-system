@@ -1,6 +1,7 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
 const code=fs.readFileSync(path.join(__dirname,'app.js'),'utf8');
+const reportCode=fs.readFileSync(path.join(__dirname,'report-tools.js'),'utf8');
 const Model=require('./model.js'),hotel=!!Model.rooms;
 function createHarness(){
  const nodes=new Map(),mem=new Map(),listeners={};
@@ -23,8 +24,9 @@ function createHarness(){
   if(tag==='select'){const rest=html.slice(match.index+match[0].length),close=rest.indexOf('</select>');if(close>=0){for(const o of rest.slice(0,close).matchAll(/<option(?: value="([^"]*)")?>([^<]*)<\/option>/g)){const option=new FakeNode('option');option.value=o[1]??o[2];option.textContent=o[2];n.append(option);}}}
  }
  const body=new FakeNode('body'),storage={getItem:k=>mem.get(k)||null,setItem:(k,v)=>mem.set(k,v)};
- const document={getElementById:id=>nodes.get(id),createElement:tag=>new FakeNode(tag),querySelectorAll:()=>[],body};
+ const document={getElementById:id=>nodes.get(id),createElement:tag=>new FakeNode(tag),querySelectorAll:()=>[],body,head:new FakeNode('head')};
  const ctx=vm.createContext({document,window:{[hotel?'Hotel':'Estate']:Model,localStorage:storage,confirm:()=>true},HTMLElement:FakeNode,Date,Intl,console,setTimeout:()=>0,clearTimeout(){}});
+ vm.runInContext(reportCode,ctx);
  vm.runInContext(code,ctx);
  return {ctx,nodes};
 }
@@ -48,3 +50,5 @@ test('actual entry script renders three charts, live state counts and refresh',(
   assert.equal(chartValues(charts.children[2]).find(x=>x[0]==='Overdue')[1],0);
  }
 });
+
+test('report date filters are inclusive, invalid ranges disable exports, CSV protects formulas',()=>{const {ctx,nodes}=createHarness();assert.match(nodes.get('reportSummary').textContent,/Clients: 4/);nodes.get('reportFrom').value='2026-12-31';nodes.get('reportTo').value='2026-12-01';vm.runInContext('renderReport()',ctx);assert.match(nodes.get('reportSummary').textContent,/From must/);assert.equal(nodes.get('export').disabled,true);nodes.get('reportFrom').value='9999-01-01';nodes.get('reportTo').value='9999-12-31';vm.runInContext('renderReport()',ctx);assert.match(nodes.get('reportSummary').textContent,/Clients: 0/);assert.equal(vm.runInContext(`PortfolioReports.range([['2026-12-01'],['2026-12-31'],['2027-01-01']],0,'2026-12-01','2026-12-31').length`,ctx),2);assert.match(vm.runInContext(`PortfolioReports.csv(['A'],[['=1+1']])`,ctx),/\x27=1\+1/);});
