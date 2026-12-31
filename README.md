@@ -86,3 +86,5 @@ The workforce area is browser-local and separate from other record models, inclu
 ## Interaction and accessibility
 
 Short press feedback, disclosure transitions and success/error feedback use one motion language in light and dark mode. Successful record changes use a small check reveal; informational and failed actions remain distinct. Reduced-motion preferences disable these effects. Native scrolling and keyboard workflows are preserved. No new library or backend is required.
+
+Property amounts are in INR lakh (₹1 lakh = ₹1,00,000); the browser CSV labels budget as `budget_inr_lakh`. Model-level `budget` remains the same numeric lakh value for compatibility.
