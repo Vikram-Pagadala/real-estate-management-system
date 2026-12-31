@@ -181,3 +181,9 @@ html[data-theme=dark] :is(.wf-dialog,.wf-launch,.wf-mount),html body :is(.wf-dia
 main :is(.px-actions button,.px-filters button,.px-filters input,.px-filters select,.button-row button,.toolbar button,.actions button),.apple-bar button,:is(.ws-home-login,.entry-grid,.access,.portfolio-access-panel) :is(input,button,select){border-radius:12px}
 main .px-actions button:hover,main .px-filters button:hover{filter:brightness(.96)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}
+
+/* Route the host color system through independently scoped workforce modules. */
+html body :is(.wf-dialog,.wf-launch,.wf-mount){--wf-bg:var(--app-bg)!important;--wf-surface:var(--app-surface)!important;--wf-text:var(--app-text)!important;--wf-muted:var(--app-muted)!important;--wf-line:var(--app-line)!important;--wf-accent:var(--app-accent)!important;--wf-on-accent:var(--portfolio-accent-text)!important;--wf-focus:var(--app-accent)!important}
+html[data-theme=dark] #workspace-home .ws-home-intro{background:var(--portfolio-gradient)!important}
+#workspace-home .ws-home-login button:not(#workspace-enter){background:var(--app-surface)!important;color:var(--app-accent)!important;border:1px solid var(--app-line)!important}
+#workspace-home .ws-home-login h2,main :is(h1,h2,h3,.metric strong,.stat strong){font-family:inherit!important;font-weight:700}
