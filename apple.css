@@ -43,3 +43,54 @@ html body.workspace-locked :is(.apple-bottom,.apple-tabs,.apple-tabbar,.apple-ba
 /* Keep legacy toolbar controls readable when dark mode overrides their text. */
 html[data-theme=dark] :is(.topbar,.top,.bar) :is(#site-tour-open,#open-guide,#workspace-exit,#reset){background:var(--app-surface)!important;color:var(--app-text)!important;border-color:var(--app-line)!important}
 html[data-theme=dark] :is(.topbar,.top,.bar) :is(#site-tour-open,#open-guide,#workspace-exit,#reset):hover{background:var(--app-soft)!important}
+
+/* Dentora-inspired calm surfaces and legible controls, without changing workflow logic. */
+:root{--ux-edge:color-mix(in srgb,var(--app-muted) 18%,var(--app-surface));--ux-lift:0 8px 30px rgba(27,43,48,.055)}
+:root[data-theme=dark]{--ux-edge:color-mix(in srgb,var(--app-muted) 24%,var(--app-surface));--ux-lift:0 8px 30px #0003}
+main :is(.panel,.card,.metric,.stat,.overview-chart,.dashboard-chart,.visual-dashboard,.ws-panel,.ws-section,.table-wrap,.scroll){border-color:var(--ux-edge);box-shadow:var(--ux-lift);min-width:0;max-width:100%}
+main :is(.hero,.welcome-hero,.hero-banner){background:linear-gradient(145deg,var(--ws-deep),var(--ws-mid))!important;color:#fff!important;border-color:transparent;border-radius:22px;box-shadow:none}
+main :is(.hero,.welcome-hero,.hero-banner) :is(h1,h2,h3,p,strong,small,em,span){color:#f5faf7!important}
+.ws-home-intro{background:linear-gradient(145deg,var(--ws-deep),var(--ws-mid))!important;color:#fff!important}
+html[data-theme=dark] .ws-home-intro{background:linear-gradient(145deg,var(--ws-deep),var(--ws-mid))!important}
+.ws-home-intro :is(h1,p,li,span,strong,small),html[data-theme=dark] .ws-home-intro :is(h1,p,li,span,strong,small){color:#f5faf7!important}
+.ws-home-intro li::before{color:#c9f6db}
+#workspace-login{grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px 8px}
+#workspace-login>label,#workspace-login>p,#workspace-login>button[type=submit]{grid-column:1/-1}
+#workspace-login>label:nth-of-type(2){grid-column:1}
+#workspace-login>label{margin:0;min-width:0}
+#sample-password-toggle{align-self:end;white-space:nowrap;font-size:12px;padding:8px 10px}
+#workspace-login>button[type=submit]{width:100%}
+#sample-fill-status{font-size:12px;color:var(--app-muted);overflow-wrap:anywhere}
+main :is(label,legend,summary,.ws-entry-info span,.ws-map-detail,.ws-section-heading p){color:var(--app-text)}
+main :is(.chart-label,.chart-subtitle,.description,.kicker,.muted){color:var(--app-muted)}
+main :is(.hero,.welcome-hero,.hero-banner) :is(.kicker,.muted){color:#f1faf5!important}
+main :is(.secondary,.small,.mini,.ws-outline),main .apple-table-controls details{background:var(--app-surface)!important;border-color:var(--ux-edge)!important;color:var(--app-text)!important}
+main :is(.secondary,.small,.mini,.ws-outline):hover{background:var(--app-soft)!important;border-color:var(--app-accent)!important}
+main :is(.small.remove,.mini.remove){color:#a92e2e!important}
+html[data-theme=dark] main :is(.small.remove,.mini.remove){color:#ff9e9e!important}
+main .apple-detail-btn{margin-inline-start:5px;padding-inline:4px;white-space:normal;text-underline-offset:3px}
+main .apple-table-controls{border-color:var(--ux-edge);box-shadow:none}
+main .apple-table-controls details>summary{cursor:pointer;min-height:24px}
+main .apple-table-controls input{flex:1 1 150px;min-width:0}
+main .apple-table-controls button{white-space:normal}
+main>:is(.wa-drafts-card,.wf-mount){margin-inline:clamp(14px,2vw,28px);border-color:var(--ux-edge)!important;box-shadow:var(--ux-lift)}
+main>.apple-bar{margin-bottom:0}main>.topbar{min-height:60px;height:auto;flex-wrap:wrap;padding-block:8px}
+main>:is(.wa-drafts-card,.wf-mount),main :is(.split,.fields,.sectionhead,.filters,.toolbar,.top-actions,.bar-actions,.button-row){min-width:0;max-width:100%;overflow-wrap:anywhere}
+main :is(.filters,.toolbar,.top-actions,.bar-actions,.button-row,.ws-entry-actions){flex-wrap:wrap}
+main :is(.card,.panel,.metric,.stat) :is(h2,h3,strong,small){overflow-wrap:anywhere}
+main :is(.chart-label,.barline,.sectionhead)>*{min-width:0;overflow-wrap:anywhere}
+main .chart-track{background:var(--app-soft)!important}
+main .apple-table td{overflow-wrap:anywhere;word-break:break-word}
+main .apple-table td button{white-space:normal}
+html[data-theme=dark] main :is(.stage-card,.stage-col,.floor-grid,.plan,.calendar,.chart-review,.property-card,.match-card){background:var(--app-surface);color:var(--app-text);border-color:var(--ux-edge)}
+html[data-theme=dark] main :is(.stage-col,.stage-card,.property-card,.match-card) :is(h3,span,small,p){color:var(--app-muted)}
+html[data-theme=dark] main :is(.ws-panel,.ws-entry){background:var(--app-surface);color:var(--app-text);border-color:var(--ux-edge)}
+html[data-theme=dark] main :is(.ws-count,.ws-status-pill,.ws-stepbar a){background:var(--app-soft);color:var(--app-text);border-color:var(--ux-edge)}
+html[data-theme=dark] main .ws-stepbar a span{color:var(--app-muted)}
+main .wf-dialog :is(label,.wf-status){color:var(--wf-text)}
+dialog[open]:not(.apple-detail){max-height:calc(100dvh - 24px);max-width:calc(100vw - 24px);overflow:auto}
+.apple-dialog.apple-detail{max-width:100vw}
+.wf-dialog .wf-form,.wf-dialog .wf-list li{border-color:color-mix(in srgb,var(--wf-muted) 22%,var(--wf-surface))}
+.wf-dialog :is(.wf-actions,.wf-tabs){min-width:0}
+@media(max-width:767px){main>:is(.wa-drafts-card,.wf-mount){margin-inline:0}main .apple-table tbody td:not([hidden]){min-width:0;flex-wrap:wrap;text-align:start}main .apple-table tbody td::before{max-width:100%;flex:0 1 36%;overflow-wrap:anywhere}main .apple-table tbody td:last-child{justify-content:flex-start;gap:8px}main .apple-table tbody tr{border-color:var(--ux-edge);box-shadow:var(--ux-lift)}main .apple-bar{gap:8px}main :is(.filters,.toolbar,.button-row,.top-actions,.bar-actions)>*{min-width:0;max-width:100%}main .apple-table-controls details,main .apple-table-controls button{max-width:100%;overflow-wrap:anywhere}main :is(.card,.panel,.metric,.stat){padding:clamp(13px,3vw,18px)}main .table-card{padding:0}.site-tour:not([hidden]),#welcome-guide[open]{max-height:31dvh!important}}
+@media(max-width:360px){#workspace-login{grid-template-columns:minmax(0,1fr)}#workspace-login>label:nth-of-type(2),#sample-password-toggle{grid-column:1/-1}#sample-password-toggle{justify-self:end}}
