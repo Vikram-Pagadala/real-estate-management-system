@@ -94,3 +94,13 @@ dialog[open]:not(.apple-detail){max-height:calc(100dvh - 24px);max-width:calc(10
 .wf-dialog :is(.wf-actions,.wf-tabs){min-width:0}
 @media(max-width:767px){main>:is(.wa-drafts-card,.wf-mount){margin-inline:0}main .apple-table tbody td:not([hidden]){min-width:0;flex-wrap:wrap;text-align:start}main .apple-table tbody td::before{max-width:100%;flex:0 1 36%;overflow-wrap:anywhere}main .apple-table tbody td:last-child{justify-content:flex-start;gap:8px}main .apple-table tbody tr{border-color:var(--ux-edge);box-shadow:var(--ux-lift)}main .apple-bar{gap:8px}main :is(.filters,.toolbar,.button-row,.top-actions,.bar-actions)>*{min-width:0;max-width:100%}main .apple-table-controls details,main .apple-table-controls button{max-width:100%;overflow-wrap:anywhere}main :is(.card,.panel,.metric,.stat){padding:clamp(13px,3vw,18px)}main .table-card{padding:0}.site-tour:not([hidden]),#welcome-guide[open]{max-height:31dvh!important}}
 @media(max-width:360px){#workspace-login{grid-template-columns:minmax(0,1fr)}#workspace-login>label:nth-of-type(2),#sample-password-toggle{grid-column:1/-1}#sample-password-toggle{justify-self:end}}
+
+
+/* Workflow and status labels: equal breathing room and semantic contrast in either theme. */
+main .ws-stepbar a{align-content:center;min-width:0;min-height:70px;padding:12px;line-height:1.4;border-top-width:1px;overflow-wrap:anywhere}
+main .ws-stepbar a>span{line-height:1.4}
+main :is(.badge,.pill,.ws-status-pill){display:inline-flex;align-items:center;max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.4}
+html[data-theme=dark] main :is(.badge.good,.badge-good){background:#183723!important;color:#a2e6b4!important}
+html[data-theme=dark] main :is(.badge.warn,.badge-warn,.pill.attention){background:#48361c!important;color:#ffe0a1!important}
+html[data-theme=dark] main .badge-bad{background:#482a2a!important;color:#ffc5bf!important}
+@media(max-width:767px){main .ws-stepbar a{min-height:70px;padding:10px}}
