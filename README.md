@@ -88,3 +88,6 @@ The workforce area is browser-local and separate from other record models, inclu
 Short press feedback, disclosure transitions and success/error feedback use one motion language in light and dark mode. Successful record changes use a small check reveal; informational and failed actions remain distinct. Reduced-motion preferences disable these effects. Native scrolling and keyboard workflows are preserved. No new library or backend is required.
 
 Property amounts are in INR lakh (₹1 lakh = ₹1,00,000); the browser CSV labels budget as `budget_inr_lakh`. Model-level `budget` remains the same numeric lakh value for compatibility.
+
+### Reports & exports
+Open **Reports & exports** (or the existing Reports section), select the relevant register and filter by its stored date or month where available. Download CSV or choose **Print / Save as PDF** to open the native browser print dialog. Report totals use the matching local sample records; INR amounts preserve their original units. Export files do not include login details. Avoid using real personal information in this sample workspace.
